@@ -19,3 +19,5 @@ OWNER_MANUAL.md
 .DS_Store
 Thumbs.db
 *.log
+.vercel
+.env*
