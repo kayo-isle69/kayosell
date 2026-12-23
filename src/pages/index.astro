@@ -1,0 +1,209 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LiveEngine from '../components/LiveEngine.astro';
+import CheckoutModal from '../components/CheckoutModal.astro';
+import { SITE } from '../data/siteConfig';
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+<BaseLayout
+  title="KayoSell — Zero-Subscription COD & E-Commerce Profit Engine (Algeria 58 Wilayas + Worldwide)"
+  description="Calculate real COD & E-Commerce net profit after return fees, generate a fast single-product WhatsApp/COD landing page in 3 minutes, and stop paying $39/mo store fees."
+  canonicalPath="/"
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow" data-i18n="hero.eyebrow">Built by Kayo Creation • Algeria 58 Wilayas + Worldwide</span>
+      <h1 data-i18n="hero.title">
+        Stop bleeding money on ads. Launch a zero-subscription product store in 3 minutes.
+      </h1>
+      <p class="hero-lead" data-i18n="hero.lead">
+        Calculate your real COD &amp; E-Commerce net profit after return fees and confirmation drop-offs, build a blazing-fast single-product WhatsApp/COD landing page with zero monthly fees, and export it clean.
+      </p>
+      <div class="hero-ctas">
+        <a href="#tools" class="btn btn-primary" data-i18n="hero.btn1">Launch Free Tools Now</a>
+        <button type="button" class="btn btn-profit" data-open-checkout="pro" data-i18n="hero.btn2">
+          Get Pro Launch Vault ($5 / 1,000 DA)
+        </button>
+      </div>
+      <div class="trust-strip">
+        <span data-i18n="hero.trust1">✓ 100% Free Live Calculator &amp; Builder</span>
+        <span data-i18n="hero.trust2">✓ 58 Algerian Wilayas + Global USD/EUR</span>
+        <span data-i18n="hero.trust3">✓ Zero Monthly Shopify/YouCan Fees</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE INTERACTIVE ENGINE -->
+  <LiveEngine />
+
+  <!-- WHY ZERO-SUBSCRIPTION -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Why smart sellers switch from $39/mo store platforms for product testing</h2>
+        <p>When you test a winning product on Facebook or TikTok Ads, speed and real unit economics matter more than bloated dashboards.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="mono" style="font-size:1.8rem;font-weight:800;color:var(--profit);margin-bottom:0.35rem;">0 DA / $0</div>
+          <h3 style="margin:0 0 0.4rem;">Zero Monthly Platform Rent</h3>
+          <p style="margin:0;color:var(--ink-secondary);font-size:0.93rem;">
+            Export a single standalone HTML file and host it free on Vercel, Netlify Drop, or GitHub Pages. No $39/mo Shopify bills eating your test budget.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="mono" style="font-size:1.8rem;font-weight:800;color:var(--primary);margin-bottom:0.35rem;">58 Wilayas</div>
+          <h3 style="margin:0 0 0.4rem;">Built for Real Algeria COD Math</h3>
+          <p style="margin:0;color:var(--ink-secondary);font-size:0.93rem;">
+            Pre-loaded with realistic Stop-Desk, Home Delivery, and Return Fees (Frais de Retour) across all 58 wilayas—plus instant USD/EUR toggle for global dropshippers.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="mono" style="font-size:1.8rem;font-weight:800;color:var(--ink);margin-bottom:0.35rem;">&lt; 0.6s Load</div>
+          <h3 style="margin:0 0 0.4rem;">Higher Mobile Conversion on 4G</h3>
+          <p style="margin:0;color:var(--ink-secondary);font-size:0.93rem;">
+            Heavy store themes lose 35%+ of mobile ad clicks before the page finishes loading. Our exported static pages load instantly even on weak 4G connections.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING / OFFER STACK -->
+  <section id="pricing" class="section section-dark">
+    <div class="container">
+      <div class="section-head">
+        <h2 style="color:#fff;" data-i18n="pricing.heading">One-time price. Zero monthly subscriptions.</h2>
+        <p data-i18n="pricing.sub">
+          Pay once via Ko-fi, PayPal, or Algeria Flexy (1,000 DA) and own your templates, exporter, and scripts forever.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <!-- Tier 1: Free -->
+        <div class="pricing-card">
+          <div>
+            <span class="tag-pill" style="background:rgba(255,255,255,0.1);color:#e2e8f0;">Starter</span>
+            <div class="price-tag mono">$0</div>
+            <div class="price-alt">0 DA · Free Forever</div>
+            <ul class="check-list">
+              <li>Live 58-Wilaya &amp; Global COD Profit Simulator</li>
+              <li>Real-time Return-Drag &amp; Max Break-Even CPL</li>
+              <li>Live Mobile Product Page Preview + Starter Export</li>
+              <li>6 Free Darja / French / English Ad &amp; Call Scripts</li>
+              <li>All KayoSell News &amp; E-Commerce Playbooks</li>
+            </ul>
+          </div>
+          <a href="#tools" class="btn btn-outline" style="width:100%;">Use Free Engine Above</a>
+        </div>
+
+        <!-- Tier 2: Pro Vault ($5 / 1,000 DA) -->
+        <div class="pricing-card featured">
+          <div>
+            <span class="tag-pill" style="background:#533afd;color:#fff;">🔥 Most Popular — Launch Offer</span>
+            <div class="price-tag mono">$5 <span style="font-size:1rem;font-weight:500;color:#94a3b8;">one-time</span></div>
+            <div class="price-alt">🇩🇿 1,000 DA via Flexy (Instant Unlock)</div>
+            <ul class="check-list">
+              <li><strong>Watermark-Free Pro HTML Export</strong> with Meta &amp; TikTok Pixel injection</li>
+              <li><strong>5 Ready-to-Sell Product Page HTML Templates</strong> (Beauty, Tech, Fashion, Home, Digital — AR/FR/EN)</li>
+              <li><strong>50 Proven Ad Hooks, Video Scripts &amp; Confirmation Call Scripts</strong> (Darja, Arabic, French, English)</li>
+              <li><strong>CSV P&amp;L Exporter + 58-Wilaya Shipping Sheet</strong></li>
+              <li><strong>60-Second Free Hosting Deployment Guide</strong> ($0/month forever)</li>
+              <li>Direct WhatsApp &amp; Telegram Delivery + Pro Portal Access Code</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-profit" style="width:100%;" data-open-checkout="pro">
+            Get Pro Vault — $5 / 1,000 DA
+          </button>
+        </div>
+
+        <!-- Tier 3: Done-For-You ($19 / 3,500 DA) -->
+        <div class="pricing-card">
+          <div>
+            <span class="tag-pill" style="background:rgba(52,211,153,0.15);color:#34d399;">Fast-Track Service</span>
+            <div class="price-tag mono">$19 <span style="font-size:1rem;font-weight:500;color:#94a3b8;">per product</span></div>
+            <div class="price-alt">🇩🇿 3,500 DA · Delivered in 2 Hours</div>
+            <ul class="check-list">
+              <li>Everything inside the <strong>KayoSell Pro Launch Vault</strong></li>
+              <li>Kayo Creation builds &amp; deploys your custom product page live today</li>
+              <li>Meta / TikTok Pixel + 58-Wilaya or Global checkout configured</li>
+              <li>3 custom ad angles + WhatsApp confirmation script written for your exact product</li>
+              <li>1-on-1 WhatsApp handoff &amp; tweaks</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%;" data-open-checkout="dfy">
+            Order 2-Hour Setup — $19 / 3,500 DA
+          </button>
+        </div>
+      </div>
+
+      <div style="margin-top:1.75rem;text-align:center;color:#94a3b8;font-size:0.9rem;">
+        Accepted payments: <strong style="color:#fff;">🇩🇿 Algeria Flexy (+213 780 12 18 40)</strong> ·
+        <strong style="color:#fff;">🌍 Ko-fi (Card &amp; PayPal)</strong> ·
+        <strong style="color:#fff;">🅿️ PayPal</strong> ·
+        BaridiMob/CCP (on request via WhatsApp) · Hand-to-Hand
+      </div>
+    </div>
+  </section>
+
+  <!-- LATEST NEWS & PLAYBOOKS (ASTRO MARKDOWN BLOG) -->
+  <section class="section section-soft">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1.6rem;">
+        <div class="section-head" style="margin:0;">
+          <h2 data-i18n="blog.heading">KayoSell News &amp; E-Commerce Playbooks</h2>
+          <p data-i18n="blog.sub">
+            Data-backed breakdowns on Algerian 58-Wilaya COD math, Meta/TikTok ads, and zero-subscription online selling.
+          </p>
+        </div>
+        <a href="/blog" class="btn btn-outline btn-sm" data-i18n="blog.all">Read all articles →</a>
+      </div>
+
+      <div class="grid-3">
+        {posts.map((post) => (
+          <article class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;font-size:0.78rem;color:var(--ink-muted);">
+                <span class="tag-pill">{post.data.category}</span>
+                <span>{post.data.readTime}</span>
+              </div>
+              <h3 style="margin:0 0 0.55rem;font-size:1.12rem;line-height:1.35;">
+                <a href={`/blog/${post.id}`} style="color:var(--ink);">{post.data.title}</a>
+              </h3>
+              <p style="margin:0 0 1rem;font-size:0.92rem;color:var(--ink-secondary);">{post.data.description}</p>
+            </div>
+            <a href={`/blog/${post.id}`} style="font-weight:700;font-size:0.9rem;">Read playbook →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- DIRECT COMMUNITY CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="card" style="background:linear-gradient(135deg,#0d253d 0%,#1a365d 100%);color:#fff;padding:clamp(1.6rem,4vw,2.6rem);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.25rem;">
+        <div style="max-width:56ch;">
+          <h2 style="margin:0 0 0.45rem;color:#fff;font-size:clamp(1.4rem,3vw,1.9rem);">Questions or need your Pro Access Code immediately?</h2>
+          <p style="margin:0;color:#cbd5e1;">
+            Message Kayo Creation directly on WhatsApp or join our Telegram channel <strong style="color:#fff;">@kayoco</strong> for free product-testing updates and templates.
+          </p>
+        </div>
+        <div style="display:flex;gap:0.7rem;flex-wrap:wrap;">
+          <a href={`https://wa.me/${SITE.contacts.whatsappPro}`} target="_blank" rel="noopener" class="btn btn-profit">WhatsApp Orders</a>
+          <a href={SITE.contacts.telegramChannel} target="_blank" rel="noopener" class="btn btn-outline">Join @kayoco on Telegram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CheckoutModal />
+</BaseLayout>

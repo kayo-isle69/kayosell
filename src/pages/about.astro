@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/siteConfig';
+---
+<BaseLayout
+  title="About KayoSell & Kayo Creation"
+  description="Meet Kayo Creation — building zero-subscription e-commerce tools, COD profit engines, and fast web products for Algeria and worldwide sellers."
+  canonicalPath="/about"
+>
+  <section class="section">
+    <div class="container prose">
+      <span class="tag-pill">About Us</span>
+      <h1>Built by Kayo Creation for sellers who care about real profit, not monthly bills.</h1>
+      <p>
+        <strong>KayoSell</strong> is an independent software product and e-commerce publication created by
+        <strong>Kayo Creation</strong>, a software studio focused on practical, lightweight web tools for Algeria and global indie entrepreneurs.
+      </p>
+
+      <h2>Why we built KayoSell</h2>
+      <p>
+        Every week, hundreds of new e-commerce sellers in Algeria and worldwide launch Facebook and TikTok ads using bloated $39/month store subscriptions—only to discover too late that return fees (<em>frais de retour</em>), 55% confirmation rates, and slow mobile landing pages wiped out their profit.
+      </p>
+      <p>
+        We built KayoSell to solve both problems in one clean, mobile-first web app:
+      </p>
+      <ul>
+        <li><strong>Honest Unit Economics First:</strong> Simulate real net profit across all 58 Algerian Wilayas (Stop Desk vs Home Delivery + Return Drag) or in global USD/EUR mode before spending a single Dinar or Dollar on ads.</li>
+        <li><strong>Zero-Subscription Storefronts:</strong> Generate ultra-fast standalone HTML product pages with built-in WhatsApp/COD ordering that you own outright and can host for free.</li>
+        <li><strong>Actionable E-Commerce Journalism:</strong> Practical, numbers-first playbooks and news articles written in Markdown—no recycled fluff.</li>
+      </ul>
+
+      <h2>Direct Contact &amp; Official Channels</h2>
+      <ul>
+        <li><strong>Studio:</strong> {SITE.company} ({SITE.domain})</li>
+        <li><strong>Email:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li><strong>WhatsApp (Orders / Pro):</strong> <a href={`https://wa.me/${SITE.contacts.whatsappPro}`} target="_blank" rel="noopener">{SITE.contacts.whatsappProDisplay}</a></li>
+        <li><strong>WhatsApp (Support):</strong> <a href={`https://wa.me/${SITE.contacts.whatsappSupport}`} target="_blank" rel="noopener">{SITE.contacts.whatsappSupportDisplay}</a></li>
+        <li><strong>Telegram Channel:</strong> <a href={SITE.contacts.telegramChannel} target="_blank" rel="noopener">t.me/kayoco</a> (Direct: @{SITE.contacts.telegramUser})</li>
+        <li><strong>Facebook Page:</strong> <a href={SITE.contacts.facebookPage} target="_blank" rel="noopener">Kayo Creation</a></li>
+        <li><strong>Ko-fi:</strong> <a href={SITE.payments.kofiUrl} target="_blank" rel="noopener">{SITE.payments.kofiUrl}</a></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

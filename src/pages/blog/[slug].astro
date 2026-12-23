@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CheckoutModal from '../../components/CheckoutModal.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<BaseLayout
+  title={`${post.data.title} — KayoSell News`}
+  description={post.data.description}
+  canonicalPath={`/blog/${post.id}`}
+  ogType="article"
+>
+  <article class="section">
+    <div class="container prose">
+      <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;margin-bottom:0.8rem;font-size:0.85rem;color:var(--ink-muted);">
+        <a href="/blog" style="font-weight:700;">← All News &amp; Playbooks</a>
+        <span>·</span>
+        <span class="tag-pill">{post.data.category}</span>
+        <span>·</span>
+        <time datetime={post.data.pubDate.toISOString()}>
+          {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+        </time>
+        <span>·</span>
+        <span>{post.data.readTime}</span>
+      </div>
+
+      <h1>{post.data.title}</h1>
+      <p style="font-size:1.12rem;color:var(--ink-secondary);margin-bottom:1.8rem;">{post.data.description}</p>
+
+      <Content />
+
+      <div class="card" style="margin-top:2.5rem;background:var(--canvas-soft);border-color:var(--primary);">
+        <h3 style="margin:0 0 0.45rem;">Put this playbook to work right now</h3>
+        <p style="margin:0 0 1rem;font-size:0.95rem;">
+          Run your product numbers in our free 58-Wilaya &amp; Global COD Profit Simulator, or unlock the <strong>KayoSell Pro Launch Vault ($5 / 1,000 DA)</strong> with 5 zero-subscription templates and 50 scripts.
+        </p>
+        <div style="display:flex;gap:0.7rem;flex-wrap:wrap;">
+          <a href="/#tools" class="btn btn-primary btn-sm">Open Free Profit Simulator</a>
+          <button type="button" class="btn btn-profit btn-sm" data-open-checkout="pro">Get Pro Vault ($5 / 1,000 DA)</button>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <CheckoutModal />
+</BaseLayout>

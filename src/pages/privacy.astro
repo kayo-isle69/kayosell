@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/siteConfig';
+---
+<BaseLayout
+  title="Privacy Policy — KayoSell & Kayo Creation Facebook Publishing App"
+  description="Official Privacy Policy for KayoSell, Kayo Creation web tools, and the Kayo Creation Facebook Page Publishing application."
+  canonicalPath="/privacy"
+>
+  <section class="section">
+    <div class="container prose">
+      <span class="tag-pill">Legal &amp; Compliance</span>
+      <h1>Privacy Policy</h1>
+      <p><strong>Effective Date:</strong> December 23, 2026 · <strong>Controller:</strong> {SITE.company} (<a href={`mailto:${SITE.email}`}>{SITE.email}</a>)</p>
+
+      <p>
+        This Privacy Policy explains how <strong>{SITE.company}</strong> (“we”, “us”, or “our”) collects, uses, and protects information across:
+      </p>
+      <ol>
+        <li>The <strong>{SITE.brand}</strong> website, e-commerce tools, and news blog hosted at <code>{SITE.siteUrl}</code>; and</li>
+        <li>The <strong>{SITE.company} Facebook Publishing App</strong> (our internal social-publishing automation connected to the official Meta / Facebook Graph API to publish editorial posts and product updates to our owned Facebook Page, <em>kayo Creation</em>).</li>
+      </ol>
+
+      <h2>1. Information We Collect on {SITE.brand}</h2>
+      <ul>
+        <li><strong>Client-Side Tool Inputs:</strong> Numbers, product titles, prices, and scripts entered into our COD Profit Simulator or Product Page Builder are processed <strong>strictly locally inside your browser</strong>. We do not store, log, or transmit your product ideas or financial calculations to any database.</li>
+        <li><strong>Browser Local Storage:</strong> We store only minimal preference flags in your browser’s <code>localStorage</code>—specifically your chosen interface language (<code>EN</code>/<code>FR</code>/<code>AR</code>) and whether you have unlocked Pro Mode on your device.</li>
+        <li><strong>Access Code Verification:</strong> If you enter a Pro Access Code at <code>/unlock</code>, the code string is sent securely over HTTPS to our serverless verification endpoint solely to validate access. No personal profile is created.</li>
+        <li><strong>Voluntary Contact &amp; Payment Inquiries:</strong> When you voluntarily reach out via WhatsApp, Telegram, email, Ko-fi, or PayPal to purchase a digital product or request support, we use the contact details and payment confirmation you share strictly to deliver your order and provide customer support.</li>
+      </ul>
+
+      <h2>2. Facebook Publishing App &amp; Meta Graph API Data Practices</h2>
+      <p>
+        Our Facebook Publishing App is an <strong>internal page-publishing tool</strong> operated solely by {SITE.company} administrators to publish news articles, product announcements, and media to our own official Facebook Page (<em>kayo Creation</em>, Page ID <code>1472217892647592</code>).
+      </p>
+      <ul>
+        <li><strong>Scope of Access:</strong> The app uses Meta Graph API permissions strictly to publish and manage posts on Pages owned and administered by {SITE.company}.</li>
+        <li><strong>No Third-Party User Data Collection:</strong> Our Facebook Publishing App does <strong>not</strong> collect, harvest, store, profile, or sell personal data, private messages, friend lists, or browsing activity of Facebook users or Page visitors.</li>
+        <li><strong>No Data Sharing or Sale:</strong> We never sell, rent, or transfer any Meta Platform Data to third-party advertisers, data brokers, or analytics networks.</li>
+        <li><strong>Token Security:</strong> API credentials and Page access tokens are stored exclusively in private server/local environment variables and are never exposed in client-side code or public repositories.</li>
+      </ul>
+
+      <h2>3. Third-Party Services &amp; External Links</h2>
+      <p>
+        Our website links to external platforms including <strong>Ko-fi</strong>, <strong>PayPal</strong>, <strong>WhatsApp</strong>, <strong>Telegram</strong>, and <strong>Facebook</strong>, and is hosted on <strong>Vercel</strong>. When you click an external link or complete a payment on a third-party provider, your interaction is governed by that provider’s own privacy policy. Standard hosting access logs (such as IP address and request timestamps) may be processed temporarily by Vercel for security and DDoS mitigation.
+      </p>
+
+      <h2>4. Data Retention &amp; Deletion Requests (Including Meta Platform Data)</h2>
+      <p>
+        Because our tools run locally in your browser and our Facebook Publishing App does not retain end-user personal data, we hold minimal personal records (only direct customer support or order emails/messages you initiate).
+      </p>
+      <p>
+        You may request access to, correction of, or permanent deletion of any personal communication or data associated with your email, WhatsApp, or Facebook interaction at any time by emailing:
+      </p>
+      <blockquote>
+        <strong>Data Deletion Contact:</strong> <a href={`mailto:${SITE.email}?subject=Data%20Deletion%20Request`}>{SITE.email}</a><br />
+        Include the subject line <code>Data Deletion Request</code> and the email or handle you contacted us with. We confirm and complete all verified deletion requests within <strong>7 business days</strong>.
+      </blockquote>
+
+      <h2>5. Children’s Privacy</h2>
+      <p>
+        Our tools, blog, and services are intended for business owners and general audiences aged 13 and older. We do not knowingly collect personal information from children under 13.
+      </p>
+
+      <h2>6. Changes &amp; Contact</h2>
+      <p>
+        We may update this Privacy Policy as our products or Meta platform requirements evolve; the latest revision date is always shown at the top of this page. For any privacy questions, contact <strong>{SITE.company}</strong> at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or WhatsApp support at {SITE.contacts.whatsappSupportDisplay}.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

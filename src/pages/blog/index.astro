@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+<BaseLayout
+  title="KayoSell News & E-Commerce Playbooks"
+  description="Practical news, guides, and unit-economics breakdowns for Algerian 58-Wilaya COD stores and global zero-subscription indie sellers."
+  canonicalPath="/blog"
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag-pill" style="margin-bottom:0.6rem;">News &amp; Playbooks</span>
+        <h1>KayoSell E-Commerce News &amp; COD Playbooks</h1>
+        <p>
+          Actionable breakdowns written in Markdown covering 58-Wilaya delivery economics, return-rate reduction, Facebook/TikTok hooks, and $0/month storefronts.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        {posts.map((post) => (
+          <article class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.65rem;font-size:0.8rem;color:var(--ink-muted);">
+                <span class="tag-pill">{post.data.category}</span>
+                <time datetime={post.data.pubDate.toISOString()}>
+                  {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })} · {post.data.readTime}
+                </time>
+              </div>
+              <h2 style="margin:0 0 0.55rem;font-size:1.3rem;line-height:1.3;">
+                <a href={`/blog/${post.id}`} style="color:var(--ink);">{post.data.title}</a>
+              </h2>
+              <p style="margin:0 0 1rem;color:var(--ink-secondary);font-size:0.95rem;">{post.data.description}</p>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                {post.data.tags.slice(0, 3).map((tag) => (
+                  <span style="font-size:0.75rem;color:var(--ink-muted);">#{tag}</span>
+                ))}
+              </div>
+              <a href={`/blog/${post.id}`} style="font-weight:700;font-size:0.92rem;">Read article →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

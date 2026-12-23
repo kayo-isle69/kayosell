@@ -1,0 +1,204 @@
+---
+import { SITE } from '../data/siteConfig';
+---
+<div id="checkout-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+  <div class="modal-panel">
+    <button type="button" class="modal-close" id="close-checkout" aria-label="Close">×</button>
+    <span class="tag-pill" id="checkout-badge">Instant Digital Delivery</span>
+    <h3 id="checkout-title" style="margin:0.55rem 0 0.25rem;font-size:1.45rem;">Get KayoSell Pro Launch Vault</h3>
+    <p id="checkout-subtitle" style="margin:0 0 1.1rem;color:var(--ink-secondary);font-size:0.93rem;">
+      One-time payment: <strong class="mono">$5 USD</strong> worldwide or <strong class="mono">1,000 DA</strong> in Algeria. No monthly fees.
+    </p>
+
+    <div class="tool-tabs" style="margin-bottom:1rem;">
+      <button type="button" class="tool-tab active" data-pay-tab="dz">🇩🇿 Algeria (Flexy / Local)</button>
+      <button type="button" class="tool-tab" data-pay-tab="global">🌍 Worldwide (Ko-fi / PayPal)</button>
+    </div>
+
+    <!-- Algeria Payment Panel -->
+    <div id="pay-panel-dz">
+      <div class="pay-option" style="border-color:var(--profit);background:var(--profit-soft);">
+        <h4>⚡ Option 1: Flexy Instant Top-Up (<span class="js-dz-price">1,000 DA</span>)</h4>
+        <p>Fastest method in Algeria — zero bank card needed. Top up our Djezzy number and get your Pro Access Code + Vault on WhatsApp within minutes:</p>
+        <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+          <code class="mono" style="font-size:1.1rem;font-weight:800;padding:0.45rem 0.75rem;background:#fff;border:1px solid #a7f3d0;border-radius:8px;color:#065f46;">
+            {SITE.payments.algeriaFlexyNumber}
+          </code>
+          <button type="button" class="btn btn-outline btn-sm" data-copy={SITE.payments.algeriaFlexyRaw}>
+            Copy 0780121840
+          </button>
+        </div>
+        <a
+          id="wa-flexy-link"
+          href={`https://wa.me/${SITE.contacts.whatsappPro}?text=${encodeURIComponent('Salam Kayo Creation! I just sent Flexy (1,000 DA) for KayoSell Pro Launch Vault. Here is my confirmation:')}`}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-profit"
+          style="width:100%;"
+        >
+          Send Flexy Screenshot on WhatsApp → Get Instant Code
+        </a>
+      </div>
+
+      <div class="pay-option">
+        <h4>🏦 Option 2: BaridiMob / CCP <span class="tag-pill" style="background:var(--warning-soft);color:var(--warning);">On Hold — On Request</span></h4>
+        <p>Direct BaridiMob / CCP transfer details are being finalized and are available via WhatsApp confirmation right away.</p>
+        <a
+          id="wa-baridi-link"
+          href={`https://wa.me/${SITE.contacts.whatsappPro}?text=${encodeURIComponent('Salam! I want to pay for KayoSell via BaridiMob / CCP. Please send me the RIP when ready.')}`}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-outline btn-sm"
+        >
+          Request BaridiMob / CCP on WhatsApp
+        </a>
+      </div>
+
+      <div class="pay-option" style="margin-bottom:0;">
+        <h4>🤝 Option 3: Hand-to-Hand (Cash)</h4>
+        <p>Prefer paying in cash locally? Coordinate directly on WhatsApp or Telegram <code class="mono">@{SITE.contacts.telegramUser}</code>.</p>
+      </div>
+    </div>
+
+    <!-- Global Payment Panel -->
+    <div id="pay-panel-global" style="display:none;">
+      <div class="pay-option" style="border-color:var(--primary);background:var(--primary-soft);">
+        <h4>💳 Option 1: Ko-fi Instant Checkout — Card & PayPal (<span class="js-usd-price">$5 USD</span>)</h4>
+        <p>Pay securely worldwide with Visa, Mastercard, Apple Pay, or PayPal on our official Ko-fi page. Include your email or WhatsApp in the message to get your Pro Access Code immediately.</p>
+        <a
+          href={SITE.payments.kofiUrl}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary"
+          style="width:100%;margin-bottom:0.55rem;"
+        >
+          Pay on Ko-fi (Card / PayPal) →
+        </a>
+        <a
+          id="tg-global-link"
+          href={`https://t.me/${SITE.contacts.telegramUser}`}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-outline btn-sm"
+          style="width:100%;"
+        >
+          Paid on Ko-fi? Ping @{SITE.contacts.telegramUser} on Telegram for Fast Unlock
+        </a>
+      </div>
+
+      <div class="pay-option" style="margin-bottom:0;">
+        <h4>🅿️ Option 2: PayPal Direct (<span class="js-usd-price">$5 USD</span>)</h4>
+        <p>Send <strong class="js-usd-price">$5 USD</strong> directly to our PayPal email and forward the receipt to WhatsApp, Telegram, or email for instant code delivery:</p>
+        <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.7rem;">
+          <code class="mono" style="font-size:0.95rem;font-weight:700;padding:0.4rem 0.7rem;background:#fff;border:1px solid var(--hairline-strong);border-radius:8px;">
+            {SITE.payments.paypalEmail}
+          </code>
+          <button type="button" class="btn btn-outline btn-sm" data-copy={SITE.payments.paypalEmail}>
+            Copy PayPal Email
+          </button>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <a
+            id="wa-paypal-link"
+            href={`https://wa.me/${SITE.contacts.whatsappPro}?text=${encodeURIComponent('Hi Kayo Creation! I sent PayPal payment for KayoSell Pro Launch Vault. Here is my receipt:')}`}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-dark btn-sm"
+          >
+            Confirm on WhatsApp
+          </a>
+          <a
+            href={`mailto:${SITE.email}?subject=KayoSell%20Pro%20Payment%20Confirmation`}
+            class="btn btn-outline btn-sm"
+          >
+            Confirm via Email
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:1rem;padding-top:0.85rem;border-top:1px solid var(--hairline);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;font-size:0.84rem;color:var(--ink-muted);">
+      <span>Already have an Access Code? <a href="/unlock" style="font-weight:700;">Unlock Pro Portal →</a></span>
+      <span>Support: <a href={`https://wa.me/${SITE.contacts.whatsappSupport}`} target="_blank" rel="noopener">{SITE.contacts.whatsappSupportDisplay}</a></span>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const modal = document.getElementById('checkout-modal');
+    if (!modal) return;
+    const closeBtn = document.getElementById('close-checkout');
+    const titleEl = document.getElementById('checkout-title');
+    const subEl = document.getElementById('checkout-subtitle');
+    const dzPanel = document.getElementById('pay-panel-dz');
+    const glPanel = document.getElementById('pay-panel-global');
+    const waFlexy = document.getElementById('wa-flexy-link');
+    const waPaypal = document.getElementById('wa-paypal-link');
+
+    function setPayTab(tab) {
+      modal.querySelectorAll('[data-pay-tab]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-pay-tab') === tab);
+      });
+      if (dzPanel) dzPanel.style.display = tab === 'dz' ? 'block' : 'none';
+      if (glPanel) glPanel.style.display = tab === 'global' ? 'block' : 'none';
+    }
+
+    modal.querySelectorAll('[data-pay-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => setPayTab(btn.getAttribute('data-pay-tab') || 'dz'));
+    });
+
+    window.openKayoCheckout = function (tier) {
+      const isDfy = tier === 'dfy';
+      const usd = isDfy ? '$19 USD' : '$5 USD';
+      const dzd = isDfy ? '3,500 DA' : '1,000 DA';
+      const name = isDfy ? 'Done-For-You 2-Hour Store Setup' : 'KayoSell Pro Launch Vault';
+
+      if (titleEl) titleEl.textContent = 'Get ' + name;
+      if (subEl) {
+        subEl.innerHTML =
+          'One-time payment: <strong class="mono">' + usd + '</strong> worldwide or <strong class="mono">' + dzd + '</strong> in Algeria. Instant confirmation.';
+      }
+      modal.querySelectorAll('.js-usd-price').forEach((el) => (el.textContent = usd));
+      modal.querySelectorAll('.js-dz-price').forEach((el) => (el.textContent = dzd));
+
+      if (waFlexy) {
+        waFlexy.href =
+          'https://wa.me/213780121840?text=' +
+          encodeURIComponent('Salam Kayo Creation! I want ' + name + ' (' + dzd + ' Flexy). Here is my screenshot:');
+      }
+      if (waPaypal) {
+        waPaypal.href =
+          'https://wa.me/213780121840?text=' +
+          encodeURIComponent('Hi Kayo Creation! I paid ' + usd + ' via PayPal for ' + name + '. Here is my receipt:');
+      }
+
+      const lang = document.documentElement.lang;
+      setPayTab(lang === 'ar' || lang === 'fr' ? 'dz' : 'global');
+      modal.classList.add('open');
+    };
+
+    document.querySelectorAll('[data-open-checkout]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        window.openKayoCheckout(btn.getAttribute('data-open-checkout') || 'pro');
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    modal.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const txt = btn.getAttribute('data-copy') || '';
+        try {
+          await navigator.clipboard.writeText(txt);
+          const orig = btn.textContent;
+          btn.textContent = 'Copied ✓';
+          setTimeout(() => (btn.textContent = orig), 1500);
+        } catch {}
+      });
+    });
+  })();
+</script>

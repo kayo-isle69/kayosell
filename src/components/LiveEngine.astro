@@ -1,0 +1,797 @@
+---
+import { ALGERIA_WILAYAS } from '../data/siteConfig';
+import { SCRIPTS_PREVIEW } from '../data/scriptsVault';
+---
+<section id="tools" class="section section-soft">
+  <div class="container">
+    <div class="section-head">
+      <h2 data-i18n="tools.heading">Live E-Commerce & COD Profit Engine</h2>
+      <p data-i18n="tools.sub">
+        Test your product margins before spending a single Dinar or Dollar on ads, then generate a mobile-first checkout page live.
+      </p>
+    </div>
+
+    <div class="tool-tabs" role="tablist">
+      <button type="button" class="tool-tab active" data-engine-tab="calc" data-i18n="tab.calc">1. COD & E-Com Profit Simulator</button>
+      <button type="button" class="tool-tab" data-engine-tab="builder" data-i18n="tab.builder">2. Instant Product Page Builder</button>
+      <button type="button" class="tool-tab" data-engine-tab="scripts" data-i18n="tab.scripts">3. Ad Hooks & Confirmation Scripts</button>
+    </div>
+
+    <!-- TAB 1: COD & E-COM PROFIT SIMULATOR -->
+    <div id="engine-calc" class="grid-2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:1rem;">
+          <strong style="font-size:1.05rem;">Unit Economics Inputs</strong>
+          <div class="lang-switch">
+            <button type="button" class="lang-btn active" id="mode-dz">🇩🇿 Algeria COD (DZD)</button>
+            <button type="button" class="lang-btn" id="mode-global">🌍 Worldwide (USD)</button>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field" id="wilaya-field" style="grid-column:1 / -1;">
+            <label for="calc-wilaya">
+              <span>Target Wilaya Preset (58 Wilayas — Stop Desk / Home / Return)</span>
+              <span class="mono" id="wilaya-rates-label" style="color:var(--primary);">Desk 550 / Home 850 / Ret 250 DA</span>
+            </label>
+            <select id="calc-wilaya">
+              <option value="avg" selected>🇩🇿 National 58-Wilaya Weighted Average (Desk 550 / Home 850 / Ret 250 DA)</option>
+              {ALGERIA_WILAYAS.map((w) => (
+                <option value={w.code} data-desk={w.desk} data-home={w.home} data-ret={w.ret}>
+                  {w.code} — {w.name} ({w.ar}) · Desk {w.desk} / Home {w.home} DA
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="calc-price">Selling Price (<span class="js-cur">DA</span>)</label>
+            <input id="calc-price" type="number" min="0" value="3900" />
+          </div>
+
+          <div class="field">
+            <label for="calc-cogs">Product Cost / COGS (<span class="js-cur">DA</span>)</label>
+            <input id="calc-cogs" type="number" min="0" value="1250" />
+          </div>
+
+          <div class="field">
+            <label for="calc-cpl">Ad Cost Per Lead / Order (<span class="js-cur">DA</span>)</label>
+            <input id="calc-cpl" type="number" min="0" value="420" />
+          </div>
+
+          <div class="field">
+            <label for="calc-ship">Avg Shipping Paid by Seller (<span class="js-cur">DA</span>)</label>
+            <input id="calc-ship" type="number" min="0" value="300" />
+          </div>
+
+          <div class="field">
+            <label for="calc-ret">Return Fee on Refused Parcel (<span class="js-cur">DA</span>)</label>
+            <input id="calc-ret" type="number" min="0" value="250" />
+          </div>
+
+          <div class="field">
+            <label for="calc-pack">Packaging + Call Center / Fees (<span class="js-cur">DA</span>)</label>
+            <input id="calc-pack" type="number" min="0" value="150" />
+          </div>
+
+          <div class="field">
+            <label for="calc-confirm">
+              <span>Order Confirmation Rate</span>
+              <strong class="mono" id="val-confirm">68%</strong>
+            </label>
+            <input id="calc-confirm" type="range" min="20" max="100" value="68" />
+          </div>
+
+          <div class="field">
+            <label for="calc-deliver">
+              <span>Successful Delivery Rate</span>
+              <strong class="mono" id="val-deliver">76%</strong>
+            </label>
+            <input id="calc-deliver" type="range" min="30" max="100" value="76" />
+          </div>
+
+          <div class="field" style="grid-column:1 / -1;">
+            <label for="calc-leads">
+              <span>Test Campaign Volume (Total Leads / Orders)</span>
+              <strong class="mono" id="val-leads">100 leads</strong>
+            </label>
+            <input id="calc-leads" type="range" min="10" max="500" step="10" value="100" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+            <strong style="font-size:1.05rem;">Real P&amp;L Breakdown (After Return Drag)</strong>
+            <span class="tag-pill mono" id="calc-delivered-pill">52 delivered / 100 leads</span>
+          </div>
+
+          <div class="metric-grid">
+            <div class="metric-box">
+              <div class="metric-label">Campaign Net Profit</div>
+              <div class="metric-val mono profit" id="out-net-total">+42,740 DA</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Net Profit / Delivered Order</div>
+              <div class="metric-val mono" id="out-net-unit">+822 DA</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Max Break-Even Ad CPL</div>
+              <div class="metric-val mono" id="out-max-cpl">847 DA</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Return Fee + Wasted Ad Drag</div>
+              <div class="metric-val mono danger" id="out-return-drag">-16,320 DA</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Effective Ad ROAS</div>
+              <div class="metric-val mono" id="out-roas">4.83x</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">True Net Margin</div>
+              <div class="metric-val mono" id="out-margin">21.1%</div>
+            </div>
+          </div>
+
+          <div id="calc-verdict" class="verdict-banner verdict-scale">
+            ✅ SCALE READY — Healthy unit economics even after return drag. Keep CPL under max break-even.
+          </div>
+        </div>
+
+        <div style="margin-top:1.1rem;display:flex;gap:0.65rem;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-copy-pnl">Copy P&amp;L Report</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-csv-pnl">Export CSV Report (Pro)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INSTANT PRODUCT PAGE BUILDER -->
+    <div id="engine-builder" class="grid-2" style="display:none;">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.9rem;">
+          <strong style="font-size:1.05rem;">Single-Product Storefront Generator</strong>
+          <span class="tag-pill" id="pro-badge-builder">Free Preview Mode</span>
+        </div>
+
+        <div class="field-grid">
+          <div class="field" style="grid-column:1 / -1;">
+            <label for="b-title">Product Title</label>
+            <input id="b-title" type="text" value="Magnetic Posture Corrector Pro — Instant Back Relief" />
+          </div>
+
+          <div class="field">
+            <label for="b-price">Offer Price</label>
+            <input id="b-price" type="text" value="3,500" />
+          </div>
+
+          <div class="field">
+            <label for="b-oldprice">Compare-at Price</label>
+            <input id="b-oldprice" type="text" value="5,200" />
+          </div>
+
+          <div class="field">
+            <label for="b-currency">Currency</label>
+            <select id="b-currency">
+              <option value="DA" selected>DA (Algerian Dinar)</option>
+              <option value="$">USD ($)</option>
+              <option value="€">EUR (€)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="b-lang">Page Language</label>
+            <select id="b-lang">
+              <option value="ar">العربية (RTL — 58 Wilayas)</option>
+              <option value="fr">Français (Algérie / Europe)</option>
+              <option value="en" selected>English (Worldwide)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="b-wa">Seller WhatsApp Number (with country code)</label>
+            <input id="b-wa" type="text" value="213780121840" placeholder="213780121840" />
+          </div>
+
+          <div class="field">
+            <label for="b-color">Primary CTA Color</label>
+            <input id="b-color" type="color" value="#059669" style="height:42px;padding:4px;" />
+          </div>
+
+          <div class="field" style="grid-column:1 / -1;">
+            <label for="b-img">Product Image URL (or keep crisp built-in demo)</label>
+            <input id="b-img" type="url" value="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80" />
+          </div>
+
+          <div class="field" style="grid-column:1 / -1;">
+            <label for="b-bullets">Key Selling Points (1 per line)</label>
+            <textarea id="b-bullets" rows="3">Fast 24-48h delivery across all 58 Wilayas (Stop Desk & Home)
+Pay only when you inspect your package (100% Cash on Delivery)
+Limited launch batch — Free gift included for today's orders</textarea>
+          </div>
+
+          <div class="field">
+            <label for="b-wilayas">Checkout Mode</label>
+            <select id="b-wilayas">
+              <option value="dz58" selected>🇩🇿 58 Algerian Wilayas + Stop Desk/Home Calc</option>
+              <option value="global">🌍 Global Address + Instant WhatsApp/Checkout</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="b-pixel">Meta / TikTok Pixel ID <span style="color:var(--primary);">(Pro)</span></label>
+            <input id="b-pixel" type="text" placeholder="e.g. 123456789012345" />
+          </div>
+        </div>
+
+        <div style="margin-top:1.15rem;display:flex;gap:0.65rem;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-export-free">Download Free HTML (with footer badge)</button>
+          <button type="button" class="btn btn-profit btn-sm" id="btn-export-pro">⚡ Export Clean Pro HTML + Pixels ($5 / 1,000 DA)</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="phone-frame">
+          <div class="phone-notch">
+            <span>LIVE MOBILE PREVIEW</span>
+            <span>0 DA/mo HTML</span>
+          </div>
+          <div class="phone-body" id="builder-preview"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: AD HOOKS & CONFIRMATION SCRIPTS -->
+    <div id="engine-scripts" style="display:none;">
+      <div class="card" style="margin-bottom:1rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
+          <div>
+            <strong>Battle-Tested Ad Hooks &amp; COD Confirmation Scripts</strong>
+            <p style="margin:0.2rem 0 0;font-size:0.88rem;color:var(--ink-secondary);">
+              Copy directly into your Facebook/TikTok ads, Reels, and confirmation calls to boost delivery rates from 48% to 75%+.
+            </p>
+          </div>
+          <div class="lang-switch">
+            <button type="button" class="lang-btn active" data-script-filter="all">All</button>
+            <button type="button" class="lang-btn" data-script-filter="dz">🇩🇿 Darja/AR</button>
+            <button type="button" class="lang-btn" data-script-filter="fr">🇫🇷 FR</button>
+            <button type="button" class="lang-btn" data-script-filter="en">🌍 EN</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" id="scripts-grid">
+        {SCRIPTS_PREVIEW.map((item) => (
+          <article class="card script-card" data-script-lang={item.lang} data-pro-only={item.proOnly ? 'true' : 'false'}>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.5rem;">
+              <span class="tag-pill">{item.lang.toUpperCase()} · {item.category}</span>
+              {item.proOnly && <span class="tag-pill" style="background:var(--warning-soft);color:var(--warning);">Pro Vault</span>}
+            </div>
+            <h4 style="margin:0 0 0.5rem;font-size:1rem;">{item.title}</h4>
+            <p class={item.proOnly ? 'script-body pro-blur' : 'script-body'} style="margin:0 0 0.85rem;font-size:0.92rem;color:var(--ink-secondary);line-height:1.65;">
+              {item.body}
+            </p>
+            {item.proOnly ? (
+              <button type="button" class="btn btn-primary btn-sm js-unlock-or-copy" data-copy-script={item.body}>
+                Unlock Full 50-Script Vault ($5 / 1,000 DA)
+              </button>
+            ) : (
+              <button type="button" class="btn btn-outline btn-sm" data-copy-script={item.body}>
+                Copy Script
+              </button>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pro-blur {
+    filter: blur(4px);
+    user-select: none;
+  }
+</style>
+
+<script define:vars={{ wilayasJson: ALGERIA_WILAYAS }}>
+  (function () {
+    const isPro = () => localStorage.getItem('kayosell_pro_unlocked') === '1';
+
+    // Tab switching
+    document.querySelectorAll('[data-engine-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-engine-tab');
+        document.querySelectorAll('[data-engine-tab]').forEach((b) => b.classList.toggle('active', b === btn));
+        ['calc', 'builder', 'scripts'].forEach((id) => {
+          const el = document.getElementById('engine-' + id);
+          if (el) el.style.display = id === target ? (id === 'scripts' ? 'block' : 'grid') : 'none';
+        });
+      });
+    });
+
+    // === TAB 1: PROFIT CALCULATOR ===
+    let calcMode = 'dz';
+    const els = {
+      wilaya: document.getElementById('calc-wilaya'),
+      wilayaField: document.getElementById('wilaya-field'),
+      wilayaLabel: document.getElementById('wilaya-rates-label'),
+      price: document.getElementById('calc-price'),
+      cogs: document.getElementById('calc-cogs'),
+      cpl: document.getElementById('calc-cpl'),
+      ship: document.getElementById('calc-ship'),
+      ret: document.getElementById('calc-ret'),
+      pack: document.getElementById('calc-pack'),
+      confirm: document.getElementById('calc-confirm'),
+      deliver: document.getElementById('calc-deliver'),
+      leads: document.getElementById('calc-leads'),
+    };
+
+    function fmtMoney(n) {
+      const rounded = Math.round(n);
+      const sign = rounded > 0 ? '+' : '';
+      if (calcMode === 'dz') return sign + rounded.toLocaleString('en-US') + ' DA';
+      return (rounded < 0 ? '-$' : sign + '$') + Math.abs(rounded).toLocaleString('en-US');
+    }
+
+    function fmtPlain(n) {
+      const rounded = Math.round(n);
+      if (calcMode === 'dz') return rounded.toLocaleString('en-US') + ' DA';
+      return '$' + rounded.toLocaleString('en-US');
+    }
+
+    function computePnL() {
+      const price = Number(els.price.value) || 0;
+      const cogs = Number(els.cogs.value) || 0;
+      const cpl = Number(els.cpl.value) || 0;
+      const ship = Number(els.ship.value) || 0;
+      const ret = Number(els.ret.value) || 0;
+      const pack = Number(els.pack.value) || 0;
+      const confirmRate = (Number(els.confirm.value) || 0) / 100;
+      const deliverRate = (Number(els.deliver.value) || 0) / 100;
+      const leads = Number(els.leads.value) || 100;
+
+      document.getElementById('val-confirm').textContent = Math.round(confirmRate * 100) + '%';
+      document.getElementById('val-deliver').textContent = Math.round(deliverRate * 100) + '%';
+      document.getElementById('val-leads').textContent = leads + ' leads';
+
+      const confirmed = leads * confirmRate;
+      const delivered = confirmed * deliverRate;
+      const returned = confirmed - delivered;
+
+      const grossRevenue = delivered * price;
+      const totalAds = leads * cpl;
+      const totalCogs = delivered * cogs;
+      const totalShip = delivered * ship;
+      const totalPack = confirmed * pack;
+      const totalReturnFees = returned * ret;
+      const wastedAds = (leads - delivered) * cpl;
+      const netProfit = grossRevenue - totalAds - totalCogs - totalShip - totalPack - totalReturnFees;
+      const netPerDelivered = delivered > 0 ? netProfit / delivered : 0;
+      const marginPct = grossRevenue > 0 ? (netProfit / grossRevenue) * 100 : 0;
+      const roas = totalAds > 0 ? grossRevenue / totalAds : 0;
+      const maxCpl = leads > 0 ? (grossRevenue - totalCogs - totalShip - totalPack - totalReturnFees) / leads : 0;
+
+      document.getElementById('calc-delivered-pill').textContent =
+        Math.round(delivered) + ' delivered / ' + leads + ' leads (' + Math.round(returned) + ' returned)';
+
+      const netTotalEl = document.getElementById('out-net-total');
+      netTotalEl.textContent = fmtMoney(netProfit);
+      netTotalEl.className = 'metric-val mono ' + (netProfit >= 0 ? 'profit' : 'danger');
+
+      const unitEl = document.getElementById('out-net-unit');
+      unitEl.textContent = fmtMoney(netPerDelivered);
+      unitEl.className = 'metric-val mono ' + (netPerDelivered >= 0 ? 'profit' : 'danger');
+
+      document.getElementById('out-max-cpl').textContent = fmtPlain(Math.max(0, maxCpl));
+      document.getElementById('out-return-drag').textContent = '-' + fmtPlain(totalReturnFees + wastedAds);
+      document.getElementById('out-roas').textContent = roas.toFixed(2) + 'x';
+      document.getElementById('out-margin').textContent = marginPct.toFixed(1) + '%';
+
+      const verdictEl = document.getElementById('calc-verdict');
+      if (netProfit > 0 && marginPct >= 18) {
+        verdictEl.className = 'verdict-banner verdict-scale';
+        verdictEl.textContent =
+          '✅ SCALE READY — Solid ' + marginPct.toFixed(1) + '% net margin after return drag. Keep ad CPL below ' + fmtPlain(Math.max(0, maxCpl)) + '.';
+      } else if (netProfit > 0) {
+        verdictEl.className = 'verdict-banner verdict-fix';
+        verdictEl.textContent =
+          '⚠️ THIN MARGIN (' + marginPct.toFixed(1) + '%) — Push Stop-Desk delivery or raise confirmation rate +10% before scaling ad spend.';
+      } else {
+        verdictEl.className = 'verdict-banner verdict-kill';
+        verdictEl.textContent =
+          '🛑 LOSING MONEY — Raise selling price, cut CPL below ' + fmtPlain(Math.max(0, maxCpl)) + ', or kill this product before burning budget.';
+      }
+
+      return { leads, confirmed, delivered, returned, grossRevenue, totalAds, totalReturnFees, netProfit, netPerDelivered, maxCpl, marginPct, roas };
+    }
+
+    els.wilaya.addEventListener('change', () => {
+      const opt = els.wilaya.options[els.wilaya.selectedIndex];
+      if (opt.value === 'avg') {
+        els.wilayaLabel.textContent = 'Desk 550 / Home 850 / Ret 250 DA';
+        els.ret.value = '250';
+      } else {
+        const desk = opt.getAttribute('data-desk');
+        const home = opt.getAttribute('data-home');
+        const ret = opt.getAttribute('data-ret');
+        els.wilayaLabel.textContent = 'Desk ' + desk + ' / Home ' + home + ' / Ret ' + ret + ' DA';
+        els.ret.value = ret;
+      }
+      computePnL();
+    });
+
+    document.getElementById('mode-dz').addEventListener('click', () => {
+      calcMode = 'dz';
+      document.getElementById('mode-dz').classList.add('active');
+      document.getElementById('mode-global').classList.remove('active');
+      els.wilayaField.style.display = 'flex';
+      document.querySelectorAll('.js-cur').forEach((s) => (s.textContent = 'DA'));
+      els.price.value = '3900';
+      els.cogs.value = '1250';
+      els.cpl.value = '420';
+      els.ship.value = '300';
+      els.ret.value = '250';
+      els.pack.value = '150';
+      els.confirm.value = '68';
+      els.deliver.value = '76';
+      computePnL();
+    });
+
+    document.getElementById('mode-global').addEventListener('click', () => {
+      calcMode = 'global';
+      document.getElementById('mode-global').classList.add('active');
+      document.getElementById('mode-dz').classList.remove('active');
+      els.wilayaField.style.display = 'none';
+      document.querySelectorAll('.js-cur').forEach((s) => (s.textContent = '$'));
+      els.price.value = '39';
+      els.cogs.value = '9';
+      els.cpl.value = '11';
+      els.ship.value = '4';
+      els.ret.value = '6';
+      els.pack.value = '2';
+      els.confirm.value = '92';
+      els.deliver.value = '95';
+      computePnL();
+    });
+
+    Object.values(els).forEach((el) => {
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'SELECT')) {
+        el.addEventListener('input', computePnL);
+      }
+    });
+
+    document.getElementById('btn-copy-pnl').addEventListener('click', async () => {
+      const r = computePnL();
+      const text =
+        'KayoSell P&L Report (' + (calcMode === 'dz' ? 'Algeria COD' : 'Worldwide E-Com') + ')\n' +
+        'Volume: ' + r.leads + ' leads -> ' + Math.round(r.delivered) + ' delivered (' + Math.round(r.returned) + ' returned)\n' +
+        'Net Profit: ' + fmtMoney(r.netProfit) + ' (' + r.marginPct.toFixed(1) + '% margin)\n' +
+        'Break-Even Max CPL: ' + fmtPlain(Math.max(0, r.maxCpl)) + ' | ROAS: ' + r.roas.toFixed(2) + 'x\n' +
+        'Simulated on https://kayosell.vercel.app';
+      try {
+        await navigator.clipboard.writeText(text);
+        const btn = document.getElementById('btn-copy-pnl');
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => (btn.textContent = 'Copy P&L Report'), 1600);
+      } catch {}
+    });
+
+    document.getElementById('btn-csv-pnl').addEventListener('click', () => {
+      if (!isPro()) {
+        if (window.openKayoCheckout) window.openKayoCheckout('pro');
+        return;
+      }
+      const r = computePnL();
+      const csv =
+        'Metric,Value\n' +
+        'Mode,' + (calcMode === 'dz' ? 'Algeria COD (DZD)' : 'Worldwide (USD)') + '\n' +
+        'Leads,' + r.leads + '\n' +
+        'Confirmed,' + Math.round(r.confirmed) + '\n' +
+        'Delivered,' + Math.round(r.delivered) + '\n' +
+        'Returned,' + Math.round(r.returned) + '\n' +
+        'Net Profit,' + Math.round(r.netProfit) + '\n' +
+        'Max Break-Even CPL,' + Math.round(Math.max(0, r.maxCpl)) + '\n' +
+        'ROAS,' + r.roas.toFixed(2) + '\n' +
+        'Net Margin %,' + r.marginPct.toFixed(1) + '\n';
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'kayosell-pnl-report.csv';
+      a.click();
+    });
+
+    computePnL();
+
+    // === TAB 2: INSTANT PRODUCT PAGE BUILDER ===
+    const b = {
+      title: document.getElementById('b-title'),
+      price: document.getElementById('b-price'),
+      oldprice: document.getElementById('b-oldprice'),
+      currency: document.getElementById('b-currency'),
+      lang: document.getElementById('b-lang'),
+      wa: document.getElementById('b-wa'),
+      color: document.getElementById('b-color'),
+      img: document.getElementById('b-img'),
+      bullets: document.getElementById('b-bullets'),
+      wilayas: document.getElementById('b-wilayas'),
+      pixel: document.getElementById('b-pixel'),
+      preview: document.getElementById('builder-preview'),
+    };
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getBuilderCopy(lang) {
+      if (lang === 'ar') {
+        return {
+          dir: 'rtl',
+          badge: '🔥 عرض محدود — الدفع عند الاستلام',
+          formTitle: 'اطلب الآن — التوصيل لـ 58 ولاية',
+          namePh: 'الاسم الكامل',
+          phonePh: 'رقم الهاتف',
+          wilayaLbl: 'اختر الولاية',
+          addrPh: 'البلدية / العنوان',
+          cta: 'تأكيد الطلب عبر واتساب',
+          trust: '✓ الدفع عند الاستلام · ✓ فحص المنتج قبل الدفع · ✓ توصيل سريع 24-48 ساعة',
+        };
+      }
+      if (lang === 'fr') {
+        return {
+          dir: 'ltr',
+          badge: '🔥 Offre Limitée — Paiement à la Livraison',
+          formTitle: 'Commandez maintenant (58 Wilayas)',
+          namePh: 'Nom complet',
+          phonePh: 'Numéro de téléphone',
+          wilayaLbl: 'Choisissez votre Wilaya',
+          addrPh: 'Commune / Adresse',
+          cta: 'Confirmer la commande sur WhatsApp',
+          trust: '✓ Paiement à la livraison · ✓ Livraison rapide 24-48h · ✓ Support direct',
+        };
+      }
+      return {
+        dir: 'ltr',
+        badge: '🔥 Limited Launch Offer — Fast Delivery',
+        formTitle: 'Order Now — Direct Confirmation',
+        namePh: 'Full Name',
+        phonePh: 'Phone / WhatsApp',
+        wilayaLbl: 'Select Wilaya / Region',
+        addrPh: 'City & Delivery Address',
+        cta: 'Confirm Order via WhatsApp',
+        trust: '✓ Zero subscription · ✓ Fast dispatch · ✓ Direct WhatsApp confirmation',
+      };
+    }
+
+    function renderPreview() {
+      const lang = b.lang.value;
+      const copy = getBuilderCopy(lang);
+      const cur = b.currency.value;
+      const color = b.color.value || '#059669';
+      const bullets = b.bullets.value
+        .split('\n')
+        .map((x) => x.trim())
+        .filter(Boolean);
+      const isDz = b.wilayas.value === 'dz58';
+
+      b.preview.innerHTML = `
+        <div dir="${copy.dir}" style="font-family:${lang === 'ar' ? "'Cairo',sans-serif" : "'Plus Jakarta Sans',sans-serif"};padding:14px;color:#0d253d;">
+          <div style="background:${color}18;color:${color};font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;display:inline-block;margin-bottom:10px;">
+            ${copy.badge}
+          </div>
+          <img src="${esc(b.img.value)}" alt="${esc(b.title.value)}" style="width:100%;height:190px;object-fit:cover;border-radius:12px;margin-bottom:12px;background:#f1f5f9;" />
+          <h3 style="margin:0 0 8px;font-size:18px;line-height:1.25;">${esc(b.title.value)}</h3>
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:12px;">
+            <span style="font-size:24px;font-weight:800;color:${color};">${esc(b.price.value)} ${esc(cur)}</span>
+            ${b.oldprice.value ? `<span style="font-size:14px;color:#94a3b8;text-decoration:line-through;">${esc(b.oldprice.value)} ${esc(cur)}</span>` : ''}
+          </div>
+          <ul style="list-style:none;padding:0;margin:0 0 14px;font-size:13px;color:#334155;display:flex;flex-direction:column;gap:6px;">
+            ${bullets.map((pt) => `<li>✅ ${esc(pt)}</li>`).join('')}
+          </ul>
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;">
+            <div style="font-weight:800;font-size:14px;margin-bottom:8px;">${copy.formTitle}</div>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <input disabled placeholder="${copy.namePh}" style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:13px;" />
+              <input disabled placeholder="${copy.phonePh}" style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:13px;" />
+              ${isDz ? `<select disabled style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:13px;"><option>16 — Algiers (Desk 400 / Home 600 DA)</option></select>` : `<input disabled placeholder="${copy.addrPh}" style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:13px;" />`}
+              <button type="button" style="background:${color};color:#fff;border:none;border-radius:10px;padding:11px;font-weight:800;font-size:14px;cursor:default;">
+                ${copy.cta}
+              </button>
+            </div>
+            <div style="margin-top:8px;font-size:11px;color:#64748b;text-align:center;">${copy.trust}</div>
+          </div>
+          ${!isPro() ? `<div style="margin-top:10px;text-align:center;font-size:11px;color:#94a3b8;">Built with KayoSell.vercel.app</div>` : ''}
+        </div>
+      `;
+    }
+
+    function buildStandaloneHtml(cleanPro) {
+      const lang = b.lang.value;
+      const copy = getBuilderCopy(lang);
+      const cur = b.currency.value;
+      const color = b.color.value || '#059669';
+      const wa = (b.wa.value || '213780121840').replace(/[^0-9]/g, '');
+      const bullets = b.bullets.value.split('\n').map((x) => x.trim()).filter(Boolean);
+      const isDz = b.wilayas.value === 'dz58';
+      const pixelId = cleanPro ? (b.pixel.value || '').replace(/[^0-9A-Za-z_-]/g, '') : '';
+
+      const wilayaOptions = wilayasJson
+        .map(
+          (w) =>
+            `<option value="${w.code} - ${esc(w.name)}" data-desk="${w.desk}" data-home="${w.home}">${w.code} - ${esc(w.name)} (${esc(w.ar)}) · Desk ${w.desk} DA / Home ${w.home} DA</option>`
+        )
+        .join('');
+
+      const S_OPEN = '<' + 'script>';
+      const S_CLOSE = '<' + '/script>';
+      const ST_OPEN = '<' + 'style>';
+      const ST_CLOSE = '<' + '/style>';
+
+      const pixelSnippet = pixelId
+        ? `${S_OPEN}!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${pixelId}');fbq('track','PageView');${S_CLOSE}`
+        : '';
+
+      return `<!doctype html>
+<html lang="${lang}" dir="${copy.dir}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>${esc(b.title.value)}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  ${pixelSnippet}
+  ${ST_OPEN}
+    *{box-sizing:border-box}body{margin:0;background:#f6f9fc;color:#0d253d;font-family:${lang === 'ar' ? "'Cairo',sans-serif" : "'Plus Jakarta Sans',sans-serif"};padding:16px}
+    .wrap{max-width:540px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:20px;box-shadow:0 12px 30px rgba(13,37,61,.08)}
+    .badge{display:inline-block;background:${color}18;color:${color};font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;margin-bottom:12px}
+    img{width:100%;border-radius:14px;max-height:360px;object-fit:cover;margin-bottom:14px}
+    h1{margin:0 0 8px;font-size:24px;line-height:1.25}.price{font-size:30px;font-weight:800;color:${color}}.old{color:#94a3b8;text-decoration:line-through;margin-inline-start:10px;font-size:16px}
+    ul{list-style:none;padding:0;margin:14px 0 18px;display:flex;flex-direction:column;gap:8px;color:#334155}
+    .box{background:#f8fafc;border:1px solid #cbd5e1;border-radius:14px;padding:16px}
+    input,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;font-family:inherit;margin-bottom:10px}
+    button{width:100%;background:${color};color:#fff;border:none;border-radius:12px;padding:14px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
+    .summary{background:#fff;border:1px dashed #cbd5e1;border-radius:10px;padding:10px;margin-bottom:12px;font-size:14px;font-weight:700;display:flex;justify-content:space-between}
+    .trust{text-align:center;font-size:12px;color:#64748b;margin-top:10px}
+    .wm{text-align:center;font-size:12px;color:#94a3b8;margin-top:14px}.wm a{color:#533afd;text-decoration:none}
+  ${ST_CLOSE}
+</head>
+<body>
+  <main class="wrap">
+    <span class="badge">${copy.badge}</span>
+    <img src="${esc(b.img.value)}" alt="${esc(b.title.value)}" />
+    <h1>${esc(b.title.value)}</h1>
+    <div><span class="price">${esc(b.price.value)} ${esc(cur)}</span>${b.oldprice.value ? `<span class="old">${esc(b.oldprice.value)} ${esc(cur)}</span>` : ''}</div>
+    <ul>${bullets.map((pt) => `<li>✅ ${esc(pt)}</li>`).join('')}</ul>
+    <form class="box" id="order-form">
+      <h2 style="margin:0 0 12px;font-size:17px;">${copy.formTitle}</h2>
+      <input required id="f-name" placeholder="${copy.namePh}" />
+      <input required id="f-phone" type="tel" placeholder="${copy.phonePh}" />
+      ${isDz ? `<select id="f-wilaya">${wilayaOptions}</select><select id="f-type"><option value="desk">Stop Desk (Office Pickup)</option><option value="home">Home Delivery (Domicile)</option></select>` : ''}
+      <input required id="f-addr" placeholder="${copy.addrPh}" />
+      <div class="summary"><span>Total</span><span id="f-total">${esc(b.price.value)} ${esc(cur)}</span></div>
+      <button type="submit">${copy.cta}</button>
+      <div class="trust">${copy.trust}</div>
+    </form>
+    ${cleanPro ? '' : `<div class="wm">Powered by <a href="https://kayosell.vercel.app">KayoSell — Zero-Subscription Store Builder</a></div>`}
+  </main>
+  ${S_OPEN}
+    (function(){
+      var basePrice = parseFloat(${JSON.stringify(String(b.price.value).replace(/[^0-9.]/g, ''))}) || 0;
+      var cur = ${JSON.stringify(cur)};
+      var wSel = document.getElementById('f-wilaya');
+      var tSel = document.getElementById('f-type');
+      var tot = document.getElementById('f-total');
+      function updateTot(){
+        var ship = 0;
+        if(wSel && tSel){
+          var opt = wSel.options[wSel.selectedIndex];
+          ship = parseFloat(opt.getAttribute(tSel.value === 'home' ? 'data-home' : 'data-desk')) || 0;
+        }
+        tot.textContent = (basePrice + ship).toLocaleString() + ' ' + cur + (ship ? ' (incl. ' + ship + ' ' + cur + ' shipping)' : '');
+      }
+      if(wSel){ wSel.addEventListener('change', updateTot); tSel.addEventListener('change', updateTot); updateTot(); }
+      document.getElementById('order-form').addEventListener('submit', function(e){
+        e.preventDefault();
+        if(window.fbq){ try{ window.fbq('track','Lead'); }catch(err){} }
+        var msg = 'New Order: ' + ${JSON.stringify(b.title.value)} + '\\nName: ' + document.getElementById('f-name').value + '\\nPhone: ' + document.getElementById('f-phone').value + (wSel ? '\\nWilaya: ' + wSel.value + ' (' + tSel.value + ')' : '') + '\\nAddress: ' + document.getElementById('f-addr').value + '\\nTotal: ' + tot.textContent;
+        window.open('https://wa.me/${wa}?text=' + encodeURIComponent(msg), '_blank');
+      });
+    })();
+  ${S_CLOSE}
+</body>
+</html>`;
+    }
+
+    function downloadHtml(filename, html) {
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+
+    Object.values(b).forEach((el) => {
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'SELECT' || el.tagName === 'TEXTAREA')) {
+        el.addEventListener('input', renderPreview);
+      }
+    });
+
+    document.getElementById('btn-export-free').addEventListener('click', () => {
+      downloadHtml('product-page-starter.html', buildStandaloneHtml(false));
+    });
+
+    document.getElementById('btn-export-pro').addEventListener('click', () => {
+      if (!isPro()) {
+        if (window.openKayoCheckout) window.openKayoCheckout('pro');
+        return;
+      }
+      downloadHtml('product-page-pro-clean.html', buildStandaloneHtml(true));
+    });
+
+    // === TAB 3: SCRIPTS FILTER & COPY ===
+    document.querySelectorAll('[data-script-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const f = btn.getAttribute('data-script-filter');
+        document.querySelectorAll('[data-script-filter]').forEach((x) => x.classList.toggle('active', x === btn));
+        document.querySelectorAll('.script-card').forEach((card) => {
+          const lang = card.getAttribute('data-script-lang');
+          card.style.display = f === 'all' || lang === f ? 'block' : 'none';
+        });
+      });
+    });
+
+    function refreshProState() {
+      const unlocked = isPro();
+      const badge = document.getElementById('pro-badge-builder');
+      if (badge) {
+        badge.textContent = unlocked ? '⚡ Pro Mode Active' : 'Free Preview Mode';
+        if (unlocked) {
+          badge.style.background = 'var(--profit-soft)';
+          badge.style.color = 'var(--profit)';
+        }
+      }
+      const proExportBtn = document.getElementById('btn-export-pro');
+      if (proExportBtn && unlocked) {
+        proExportBtn.textContent = '⚡ Download Clean Pro HTML + Pixels';
+      }
+      const csvBtn = document.getElementById('btn-csv-pnl');
+      if (csvBtn && unlocked) {
+        csvBtn.textContent = 'Export CSV Report';
+      }
+      document.querySelectorAll('.script-card[data-pro-only="true"]').forEach((card) => {
+        const body = card.querySelector('.script-body');
+        const btn = card.querySelector('.js-unlock-or-copy');
+        if (unlocked) {
+          if (body) body.classList.remove('pro-blur');
+          if (btn) {
+            btn.textContent = 'Copy Script';
+            btn.className = 'btn btn-outline btn-sm';
+          }
+        }
+      });
+      renderPreview();
+    }
+
+    document.querySelectorAll('[data-copy-script]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const card = btn.closest('.script-card');
+        if (card && card.getAttribute('data-pro-only') === 'true' && !isPro()) {
+          if (window.openKayoCheckout) window.openKayoCheckout('pro');
+          return;
+        }
+        const txt = btn.getAttribute('data-copy-script') || '';
+        try {
+          await navigator.clipboard.writeText(txt);
+          const old = btn.textContent;
+          btn.textContent = 'Copied ✓';
+          setTimeout(() => (btn.textContent = old), 1400);
+        } catch {}
+      });
+    });
+
+    refreshProState();
+  })();
+</script>

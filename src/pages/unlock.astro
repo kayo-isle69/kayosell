@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CheckoutModal from '../components/CheckoutModal.astro';
+import { SITE } from '../data/siteConfig';
+---
+<BaseLayout
+  title="Unlock KayoSell Pro Launch Vault"
+  description="Activate your KayoSell Pro Access Code to unlock watermark-free HTML exports, Meta/TikTok Pixel injection, CSV P&L exports, and the full script vault."
+  canonicalPath="/unlock"
+>
+  <section class="section">
+    <div class="container" style="max-width:680px;">
+      <div class="card" style="padding:clamp(1.4rem,4vw,2.2rem);">
+        <span class="tag-pill">KayoSell Pro Portal</span>
+        <h1 style="margin:0.65rem 0 0.45rem;font-size:clamp(1.6rem,3.5vw,2.2rem);">Activate Your Pro Access Code</h1>
+        <p style="margin:0 0 1.4rem;color:var(--ink-secondary);">
+          Enter the Pro Access Code sent to you via WhatsApp, Telegram, or email after purchasing the <strong>KayoSell Pro Launch Vault ($5 / 1,000 DA)</strong>.
+        </p>
+
+        <form id="unlock-form" style="display:flex;flex-direction:column;gap:0.85rem;">
+          <div class="field">
+            <label for="pro-code-input">Pro Access Code</label>
+            <input
+              id="pro-code-input"
+              type="text"
+              required
+              placeholder="KAYO-XXXX-XXXX"
+              autocomplete="off"
+              style="font-family:var(--font-mono);font-size:1.05rem;text-transform:uppercase;letter-spacing:0.06em;"
+            />
+          </div>
+          <button type="submit" class="btn btn-profit" id="unlock-submit">Verify &amp; Unlock Pro Mode</button>
+        </form>
+
+        <div id="unlock-status" style="margin-top:1rem;display:none;"></div>
+
+        <div id="unlocked-benefits" style="display:none;margin-top:1.35rem;padding-top:1.25rem;border-top:1px solid var(--hairline);">
+          <h3 style="margin:0 0 0.6rem;color:var(--profit);">⚡ KayoSell Pro Mode is Active on This Device</h3>
+          <ul style="margin:0 0 1.1rem;padding-inline-start:1.2rem;color:var(--ink-secondary);line-height:1.8;">
+            <li><strong>Watermark-Free HTML Storefront Export</strong> + Meta/TikTok Pixel injection unlocked on Home.</li>
+            <li><strong>CSV P&amp;L Report Export</strong> unlocked in the COD Profit Simulator.</li>
+            <li><strong>Pro Darja / French / English Ad &amp; Confirmation Scripts</strong> unblurred and copyable.</li>
+            <li>Need the offline <strong>5-Template HTML Pack + 50-Script Vault ZIP</strong> re-sent? Tap WhatsApp below with your code.</li>
+          </ul>
+          <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+            <a href="/#tools" class="btn btn-primary">Open Pro Engine →</a>
+            <a
+              href={`https://wa.me/${SITE.contacts.whatsappPro}?text=${encodeURIComponent('Salam! I unlocked KayoSell Pro on the site. Please send me the full 5-Template + 50-Script ZIP pack.')}`}
+              target="_blank"
+              rel="noopener"
+              class="btn btn-outline"
+            >
+              Get Offline ZIP on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div style="margin-top:1.5rem;padding-top:1.1rem;border-top:1px solid var(--hairline);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.7rem;font-size:0.88rem;color:var(--ink-secondary);">
+          <span>Don’t have a code yet?</span>
+          <button type="button" class="btn btn-dark btn-sm" data-open-checkout="pro">Get Pro Vault ($5 / 1,000 DA)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CheckoutModal />
+
+  <script is:inline>
+    (function () {
+      const form = document.getElementById('unlock-form');
+      const input = document.getElementById('pro-code-input');
+      const statusEl = document.getElementById('unlock-status');
+      const benefitsEl = document.getElementById('unlocked-benefits');
+      const submitBtn = document.getElementById('unlock-submit');
+
+      function showUnlocked(msg) {
+        if (benefitsEl) benefitsEl.style.display = 'block';
+        if (statusEl) {
+          statusEl.style.display = 'block';
+          statusEl.className = 'verdict-banner verdict-scale';
+          statusEl.textContent = msg || '✅ KayoSell Pro Mode is active on this browser.';
+        }
+      }
+
+      if (localStorage.getItem('kayosell_pro_unlocked') === '1') {
+        showUnlocked('✅ KayoSell Pro Mode is already active on this browser.');
+      }
+
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const code = (input.value || '').trim();
+          if (!code) return;
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Verifying...';
+          try {
+            const res = await fetch('/api/unlock', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ code }),
+            });
+            const data = await res.json();
+            if (res.ok && data.ok) {
+              localStorage.setItem('kayosell_pro_unlocked', '1');
+              showUnlocked('✅ ' + (data.message || 'Pro Mode unlocked!'));
+            } else {
+              statusEl.style.display = 'block';
+              statusEl.className = 'verdict-banner verdict-kill';
+              statusEl.textContent = '❌ ' + (data.error || 'Invalid access code.');
+            }
+          } catch (err) {
+            statusEl.style.display = 'block';
+            statusEl.className = 'verdict-banner verdict-fix';
+            statusEl.textContent = '⚠️ Connection error. Please try again or ping WhatsApp +213 793 25 27 10.';
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Verify & Unlock Pro Mode';
+          }
+        });
+      }
+    })();
+  </script>
+</BaseLayout>
